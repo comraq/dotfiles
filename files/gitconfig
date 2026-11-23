@@ -23,3 +23,5 @@
 [log]
   decorate=auto
 
+[include]
+  path = ~/.gitconfig.local

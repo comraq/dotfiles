@@ -13,7 +13,7 @@ esac
 HISTCONTROL=ignoreboth
 
 # append to the history file, don't overwrite it
-shopt -s histappend
+if [ -n "$BASH_VERSION" ]; then shopt -s histappend; fi
 
 # for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
 HISTSIZE=1000
@@ -21,7 +21,7 @@ HISTFILESIZE=2000
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
-shopt -s checkwinsize
+if [ -n "$BASH_VERSION" ]; then shopt -s checkwinsize; fi
 
 # If set, the pattern "**" used in a pathname expansion context will
 # match all files and zero or more directories and subdirectories.
@@ -116,7 +116,7 @@ fi
 # enable programmable completion features (you don't need to enable
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
 # sources /etc/bash.bashrc).
-if ! shopt -oq posix; then
+if [ -n "$BASH_VERSION" ] && ! shopt -oq posix; then
   if [ -f /usr/share/bash-completion/bash_completion ]; then
     . /usr/share/bash-completion/bash_completion
   elif [ -f /etc/bash_completion ]; then
@@ -172,8 +172,8 @@ function proc_on_port {
 }
 
 # Function to load screen layouts
-function scr { . "$HOME/.screenlayout/$1"; }
-export -f scr
+# function scr { . "$HOME/.screenlayout/$1"; }
+# export -f scr
 
 # Function to reload terminals with updated "bashrc/profiles"
 function rld {
@@ -182,6 +182,8 @@ function rld {
     source $HOME/.profile
   elif [[ -f "$HOME/.bash_profile" ]]; then
     source $HOME/.bash_profile
+  elif [[ -f "$HOME/.zshrc" ]]; then
+    source $HOME/.zshrc
   else
     source $HOME/.bashrc
   fi
@@ -248,3 +250,12 @@ cleanup () {
 }
 
 alias xcode='/Applications/Xcode-15.2.0.app/Contents/MacOS/Xcode'
+
+delete_local_git_branches () {
+  git for-each-ref --format='%(refname:short)' refs/heads/ \
+    | grep -vxE 'develop|master|main' \
+    | grep -vxF "$(git branch --show-current)" \
+    | xargs git branch -D
+}
+
+[ -f "$HOME/.bashrc.local" ] && . "$HOME/.bashrc.local"

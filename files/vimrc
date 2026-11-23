@@ -10,7 +10,7 @@ set background=dark "bg
 "Customizing search options/preferences
 set hlsearch "hls
 set incsearch "is
-set ignorecase "ic
+" set ignorecase "ic
 
 "Show line numbers at the very left of the vim buffer
 set number "nu
@@ -20,7 +20,7 @@ set expandtab "et
 set tabstop=2 "ts
 
 "Set Indent to 2 spaces
-set shiftwidth=2 "sw
+set shiftwidth=4 "sw
 
 "Set Autoindent
 set autoindent "ai
@@ -118,6 +118,18 @@ nnoremap <leader>d{ di{hPl2x
 nnoremap <leader>d} di{hPl2x
 
 " Replaces wrapping delimiters:
+nnoremap <leader>`" di`hi""<esc>P2l2x
+nnoremap <leader>`' di`hi''<esc>P2l2x
+nnoremap <leader>`( di`hi()<esc>P2l2x
+nnoremap <leader>`) di`hi()<esc>P2l2x
+nnoremap <leader>`[ di`hi[]<esc>P2l2x
+nnoremap <leader>`] di`hi[]<esc>P2l2x
+nnoremap <leader>`< di`hi<><esc>P2l2x
+nnoremap <leader>`> di`hi<><esc>P2l2x
+nnoremap <leader>`{ di`hi{}<esc>P2l2x
+nnoremap <leader>`} di`hi{}<esc>P2l2x
+
+nnoremap <leader>"` di"hi``<esc>P2l2x
 nnoremap <leader>"' di"hi''<esc>P2l2x
 nnoremap <leader>"( di"hi()<esc>P2l2x
 nnoremap <leader>") di"hi()<esc>P2l2x
@@ -128,6 +140,7 @@ nnoremap <leader>"> di"hi<><esc>P2l2x
 nnoremap <leader>"{ di"hi{}<esc>P2l2x
 nnoremap <leader>"} di"hi{}<esc>P2l2x
 
+nnoremap <leader>'` di'hi``<esc>P2l2x
 nnoremap <leader>'" di'hi""<esc>P2l2x
 nnoremap <leader>'( di'hi()<esc>P2l2x
 nnoremap <leader>') di'hi()<esc>P2l2x
@@ -138,6 +151,7 @@ nnoremap <leader>'> di'hi<><esc>P2l2x
 nnoremap <leader>'{ di'hi{}<esc>P2l2x
 nnoremap <leader>'} di'hi{}<esc>P2l2x
 
+nnoremap <leader>(` di(hi``<esc>P2l2x
 nnoremap <leader>(' di(hi''<esc>P2l2x
 nnoremap <leader>(" di(hi""<esc>P2l2x
 nnoremap <leader>([ di(hi[]<esc>P2l2x
@@ -146,6 +160,8 @@ nnoremap <leader>(< di(hi<><esc>P2l2x
 nnoremap <leader>(> di(hi<><esc>P2l2x
 nnoremap <leader>({ di(hi{}<esc>P2l2x
 nnoremap <leader>(} di(hi{}<esc>P2l2x
+
+nnoremap <leader>)` di(hi``<esc>P2l2x
 nnoremap <leader>)' di(hi''<esc>P2l2x
 nnoremap <leader>)" di(hi""<esc>P2l2x
 nnoremap <leader>)[ di(hi[]<esc>P2l2x
@@ -155,6 +171,7 @@ nnoremap <leader>)> di(hi<><esc>P2l2x
 nnoremap <leader>){ di(hi{}<esc>P2l2x
 nnoremap <leader>)} di(hi{}<esc>P2l2x
 
+nnoremap <leader>[` di[hi``<esc>P2l2x
 nnoremap <leader>[' di[hi''<esc>P2l2x
 nnoremap <leader>[" di[hi""<esc>P2l2x
 nnoremap <leader>[( di[hi()<esc>P2l2x
@@ -163,6 +180,8 @@ nnoremap <leader>[< di[hi<><esc>P2l2x
 nnoremap <leader>[> di[hi<><esc>P2l2x
 nnoremap <leader>[{ di[hi{}<esc>P2l2x
 nnoremap <leader>[} di[hi{}<esc>P2l2x
+
+nnoremap <leader>]` di[hi``<esc>P2l2x
 nnoremap <leader>]' di[hi''<esc>P2l2x
 nnoremap <leader>]" di[hi""<esc>P2l2x
 nnoremap <leader>]( di[hi()<esc>P2l2x
@@ -172,6 +191,7 @@ nnoremap <leader>]> di[hi<><esc>P2l2x
 nnoremap <leader>]{ di[hi{}<esc>P2l2x
 nnoremap <leader>]} di[hi{}<esc>P2l2x
 
+nnoremap <leader><` di<hi``<esc>P2l2x
 nnoremap <leader><' di<hi''<esc>P2l2x
 nnoremap <leader><" di<hi""<esc>P2l2x
 nnoremap <leader><( di<hi()<esc>P2l2x
@@ -180,6 +200,8 @@ nnoremap <leader><[ di<hi[]<esc>P2l2x
 nnoremap <leader><] di<hi[]<esc>P2l2x
 nnoremap <leader><{ di<hi{}<esc>P2l2x
 nnoremap <leader><} di<hi{}<esc>P2l2x
+
+nnoremap <leader>>` di<hi``<esc>P2l2x
 nnoremap <leader>>' di<hi''<esc>P2l2x
 nnoremap <leader>>" di<hi""<esc>P2l2x
 nnoremap <leader>>( di<hi()<esc>P2l2x
@@ -189,6 +211,7 @@ nnoremap <leader>>] di<hi[]<esc>P2l2x
 nnoremap <leader>>{ di<hi{}<esc>P2l2x
 nnoremap <leader>>} di<hi{}<esc>P2l2x
 
+nnoremap <leader>{` di{hi``<esc>P2l2x
 nnoremap <leader>{' di{hi''<esc>P2l2x
 nnoremap <leader>{" di{hi""<esc>P2l2x
 nnoremap <leader>{( di{hi()<esc>P2l2x
@@ -197,6 +220,8 @@ nnoremap <leader>{[ di{hi[]<esc>P2l2x
 nnoremap <leader>{] di{hi[]<esc>P2l2x
 nnoremap <leader>{< di{hi<><esc>P2l2x
 nnoremap <leader>{> di{hi<><esc>P2l2x
+
+nnoremap <leader>}` di{hi``<esc>P2l2x
 nnoremap <leader>}' di{hi''<esc>P2l2x
 nnoremap <leader>}" di{hi""<esc>P2l2x
 nnoremap <leader>}( di{hi()<esc>P2l2x
@@ -220,7 +245,7 @@ iabbrev funciton function
 
 "------- Pathogen -------"
 
-execute pathogen#infect()
+" execute pathogen#infect()
 
 
 
@@ -270,11 +295,11 @@ let g:jsx_ext_required = 0
 
 
 " Syntastic
-nnoremap <Leader>s :SyntasticToggleMode<CR>
-
-set statusline+=%#warningmsg#
-set statusline+=%{SyntasticStatuslineFlag()}
-set statusline+=%*
+" nnoremap <Leader>s :SyntasticToggleMode<CR>
+"
+" set statusline+=%#warningmsg#
+" set statusline+=%{SyntasticStatuslineFlag()}
+" set statusline+=%*
 
 let g:syntastic_always_populate_loc_list = 1
 let g:syntastic_auto_loc_list = 1
@@ -363,3 +388,7 @@ inoremap <C-l> <Esc>:call unicoder#start(1)<CR>
 "AnsiEsc        - http://www.vim.org/scripts/script.php?script_id=302
 
 "Useful reference - https://jaxbot.me/articles/setting-up-vim-for-react-js-jsx-02-03-2015
+
+" https://vi.stackexchange.com/questions/25086/vim-hangs-when-i-open-a-typescript-file/28721#28721
+set re=2
+
