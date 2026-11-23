@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(~/.local/bin/codex exec *)"
+    ],
+    "deny": [
+      "Bash(*codex*--dangerously-bypass-approvals-and-sandbox*)",
+      "Bash(*codex*--full-auto*)",
+      "Bash(*codex*--yolo*)"
+    ],
+    "defaultMode": "acceptEdits"
+  },
+  "model": "opus",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/aws-guard.sh",
+            "statusMessage": "Checking AWS guard"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/hooks/statusline-context.sh",
+    "refreshInterval": 10
+  },
+  "enabledPlugins": {
+    "datadog@claude-plugins-official": true
+  },
+  "effortLevel": "low",
+  "fastMode": false,
+  "skipDangerousModePermissionPrompt": true,
+  "editorMode": "vim",
+  "agentPushNotifEnabled": true
+}

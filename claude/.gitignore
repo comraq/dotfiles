@@ -1,0 +1,9 @@
+backup/
+CLAUDE.work.md
+settings.local.json
+.credentials.json
+worklog/raw/
+worklog/state.json
+worklog/*.log
+worklog/env
+settings.work.json
