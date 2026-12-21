@@ -73,7 +73,7 @@ fi
 if command -v claude >/dev/null 2>&1; then
   claude mcp add --scope user --transport http notion https://mcp.notion.com/mcp || true
   claude mcp add --scope user codex -- "$HOME/.local/bin/codex" mcp-server || true
-  claude mcp add --scope user -e AWS_REGION=us-west-2 cloudwatch -- npx -y @teolin/mcp-cloudwatch-logs || true
+  claude mcp add --scope user cloudwatch -e AWS_REGION=us-west-2 -- npx -y @teolin/mcp-cloudwatch-logs || true
 else
   echo 'Note: claude CLI not found. MCP servers were not registered.'
 fi
