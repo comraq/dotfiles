@@ -5,7 +5,8 @@ set -eu
 BASEDIR=$(cd "$(dirname "$0")"; pwd -P)
 CLAUDE_DIR="${CLAUDE_DIR:-$HOME/.claude}"
 
-mkdir -p "$CLAUDE_DIR/hooks" "$CLAUDE_DIR/bin" "$CLAUDE_DIR/agents" "$CLAUDE_DIR/worklog" "$CLAUDE_DIR/skills"
+mkdir -p "$CLAUDE_DIR/hooks" "$CLAUDE_DIR/bin" "$CLAUDE_DIR/agents" "$CLAUDE_DIR/worklog" "$CLAUDE_DIR/skills" "$CLAUDE_DIR/runbooks/claude-discord-vm"
+chmod 700 "$CLAUDE_DIR/runbooks/claude-discord-vm"
 mkdir -p "$BASEDIR/backup"
 
 epoch=$(date +%s)
@@ -25,7 +26,7 @@ else
 fi
 mv -f "$settings_tmp" "$settings_target"
 trap - EXIT HUP INT TERM
-for file in keybindings.json CLAUDE.md hooks/aws-guard.sh hooks/statusline-context.sh bin/todo_rollover.py agents/codex-delegate.md worklog/collect.sh worklog/commit-state.sh; do
+for file in keybindings.json CLAUDE.md hooks/aws-guard.sh hooks/statusline-context.sh bin/todo_rollover.py agents/codex-delegate.md worklog/collect.sh worklog/commit-state.sh runbooks/claude-discord-vm/README.md runbooks/claude-discord-vm/bot-CLAUDE.md runbooks/claude-discord-vm/bot-FACTS.template.md runbooks/claude-discord-vm/claude-discord runbooks/claude-discord-vm/claude-discord-reset runbooks/claude-discord-vm/claude-discord.service; do
   target="$CLAUDE_DIR/$file"
   if [ -f "$target" ] && [ ! -L "$target" ]; then
     backup_name=$(printf '%s' "$file" | tr '/' '_')
@@ -101,4 +102,4 @@ if [ -n "$skills_dir" ]; then
   done
 fi
 
-echo "Generated settings.json and linked Claude configuration from $BASEDIR to $CLAUDE_DIR: keybindings.json, CLAUDE.md, hooks/aws-guard.sh, hooks/statusline-context.sh, bin/todo_rollover.py, agents/codex-delegate.md, skills/daily-summary, worklog/collect.sh, worklog/commit-state.sh. The todo rollover launchd job is installed on macOS unless skipped."
+echo "Generated settings.json and linked Claude configuration from $BASEDIR to $CLAUDE_DIR: keybindings.json, CLAUDE.md, hooks/aws-guard.sh, hooks/statusline-context.sh, bin/todo_rollover.py, agents/codex-delegate.md, skills/daily-summary, worklog/collect.sh, worklog/commit-state.sh, runbooks/claude-discord-vm. The todo rollover launchd job is installed on macOS unless skipped."

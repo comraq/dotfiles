@@ -18,6 +18,10 @@ The installer generates a regular `~/.claude/settings.json` from the repository 
 
 The installer and hooks need `jq`. The installer expects the Codex CLI at `~/.local/bin/codex`.
 
+## Claude Discord VM runbook
+
+The installer links the runbook files one by one. The private files `facts.local.md` and `deny-tools.local.txt` are not in the repository. Restore these files from backup on a new PC. The runbook README has the steps.
+
 ## Todo rollover
 
 On macOS, the installer renders and loads a launchd job. The job runs at 05:00 and at load. Set `CLAUDE_SKIP_LAUNCHD=1` to skip this step. The installer warns if the old job exists. Remove the old job to prevent duplicate runs.
