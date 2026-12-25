@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
+deny_file=/etc/claude-discord/deny-tools.txt
+if [ ! -s "$deny_file" ]; then
+  echo "Missing or empty $deny_file" >&2
+  exit 78
+fi
+function claude-discord {
+  local deny="Bash,Edit,Write,NotebookEdit,Agent"
+  deny+=",$(paste -sd, "$deny_file")"
+  mkdir -p "$HOME/discord-bot" "$HOME/.claude/channels/discord/inbox"
+  (cd "$HOME/discord-bot" && ENABLE_CLAUDEAI_MCP_SERVERS=false claude \
+    --channels plugin:discord@claude-plugins-official \
+    --restricted \
+    --model sonnet \
+    --effort low \
+    --autocompact auto \
+    --system-prompt-snapshot off \
+    --append-system-prompt-file "$prompt_file" \
+    --settings '{"enabledPlugins":{"discord@claude-plugins-official":true}}' \
+    --tools "WebSearch,WebFetch,Read,Glob,Grep" \
+    --add-dir "$HOME/.claude/channels/discord/inbox" \
+    --disallowedTools "$deny" \
+    --allowedTools "mcp__plugin_discord_discord,WebSearch,WebFetch" \
+    --permission-mode dontAsk \
+    "$@")
+}
+export CLAUDE_CODE_RESUME_THRESHOLD_MINUTES=52560000
+export CLAUDE_CODE_RESUME_TOKEN_THRESHOLD=1000000000
+
+state="$HOME/.claude/discord-bot-state"
+prompt_file="$state/prompt.md"
+mkdir -p "$state"
+cat "$HOME/discord-bot/CLAUDE.md" > "$prompt_file"
+if [ -f "$HOME/discord-bot/FACTS.md" ]; then
+  printf '\n' >> "$prompt_file"
+  cat "$HOME/discord-bot/FACTS.md" >> "$prompt_file"
+fi
+
+[ -s "$state/session-id" ] || cat /proc/sys/kernel/random/uuid > "$state/session-id"
+session_id="$(cat "$state/session-id")"
+if [ -s "$HOME/.claude/projects/-home-agent-discord-bot/$session_id.jsonl" ]; then
+  session_args=(--resume "$session_id")
+else
+  session_args=(--session-id "$session_id")
+fi
+
+claude-discord "${session_args[@]}" "$@"

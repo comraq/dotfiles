@@ -109,6 +109,10 @@
 - My rolling daily todo list is `~/.claude/todo.md`. Read it when I ask about my todos, what's next, or what's left.
 - When I finish, add, or defer an item in a session, update the file. Edit today's section only. A launchd job (`~/.claude/bin/todo_rollover.py`) does the daily rollover; do not roll items over by hand. If today's section is missing, run that script.
 
+# Discord bot
+
+- My Claude Discord bot runs on an Oracle VM, not on this PC. Before you check, debug or change it, read `~/.claude/runbooks/claude-discord-vm/README.md`. Real addresses are in `facts.local.md` in the same folder. Never commit that file.
+
 # Local overrides
 
 @~/.claude/CLAUDE.work.md

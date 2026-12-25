@@ -259,3 +259,7 @@ delete_local_git_branches () {
 }
 
 [ -f "$HOME/.bashrc.local" ] && . "$HOME/.bashrc.local"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"

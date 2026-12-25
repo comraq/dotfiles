@@ -1,0 +1,18 @@
+[Unit]
+Description=Claude Code Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+User=agent
+WorkingDirectory=/home/agent
+Environment=HOME=/home/agent LANG=C.UTF-8 SHELL=/bin/bash
+ExecStart=/usr/bin/tmux -L claude new-session -d -s discord -x 200 -y 50 /usr/local/bin/claude-discord
+ExecStop=/usr/bin/tmux -L claude kill-server
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

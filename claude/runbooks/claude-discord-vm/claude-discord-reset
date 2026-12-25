@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+sudo systemctl stop claude-discord
+sudo rm -f /home/agent/.claude/discord-bot-state/session-id
+sudo systemctl start claude-discord
+echo "The bot started a new conversation. The facts file and the old transcript are still there."
