@@ -141,6 +141,27 @@ Start `claude` as `agent` in the folder that the prompt names. Accept the prompt
 - After a change on the VM, update the copy in this folder.
 - Always start the bot through the service.
 
+## Backup and restore
+
+The backup is the folder `claude-discord-backup` on the external drive `D:`. It contains `facts.local.md`, `deny-tools.local.txt` and `access.json`. It is not encrypted. It does not contain the bot token, the Claude login or `FACTS.md`. Do not add them.
+
+The bot uses the `access.json` on the VM. If you change it there, copy it to the PC before you make a backup.
+
+To make a new backup after a change (this replaces the old backup):
+
+```bash
+cp ~/.claude/runbooks/claude-discord-vm/*.local.* ~/.claude/channels/discord/access.json /mnt/d/claude-discord-backup/
+```
+
+To restore the files (this replaces the current files on the PC):
+
+```bash
+mkdir -p ~/.claude/runbooks/claude-discord-vm ~/.claude/channels/discord
+cp /mnt/d/claude-discord-backup/*.local.* ~/.claude/runbooks/claude-discord-vm/
+cp /mnt/d/claude-discord-backup/access.json ~/.claude/channels/discord/
+chmod 600 ~/.claude/runbooks/claude-discord-vm/*.local.* ~/.claude/channels/discord/access.json
+```
+
 ## Rebuild on a new VM
 
 1. Create the VM with the values in the Facts table. Install Tailscale.
