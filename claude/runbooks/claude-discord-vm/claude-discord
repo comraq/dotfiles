@@ -15,7 +15,7 @@ function claude-discord {
     --restricted \
     --model sonnet \
     --effort low \
-    --autocompact auto \
+    --autocompact 100000 \
     --system-prompt-snapshot off \
     --append-system-prompt-file "$prompt_file" \
     --settings '{"enabledPlugins":{"discord@claude-plugins-official":true}}' \
