@@ -4,6 +4,10 @@ set -eu
 
 BASEDIR=$(cd "$(dirname "$0")"; pwd -P)
 CLAUDE_DIR="${CLAUDE_DIR:-$HOME/.claude}"
+if [ -f "$CLAUDE_DIR/settings.work.json" ] && ! command -v jq >/dev/null 2>&1; then
+  printf 'Error: jq is needed to merge settings.work.json\n' >&2
+  exit 1
+fi
 
 mkdir -p "$CLAUDE_DIR/hooks" "$CLAUDE_DIR/bin" "$CLAUDE_DIR/agents" "$CLAUDE_DIR/worklog" "$CLAUDE_DIR/skills" "$CLAUDE_DIR/runbooks/claude-discord-vm"
 chmod 700 "$CLAUDE_DIR/runbooks/claude-discord-vm"
